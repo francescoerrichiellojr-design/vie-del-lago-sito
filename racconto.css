@@ -745,3 +745,4 @@ button.btn.btn--pieno{background:var(--terra);color:var(--carta)}
 }
 @media (max-width:560px){
 }
+.piede__nome{display:block;margin-bottom:4px;color:var(--chiaro)}
