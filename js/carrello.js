@@ -27,6 +27,7 @@
     mancaNome: 'Add your name, so we know who the order is from.', mancaComune: 'Tell us the town for delivery.',
     msg: 'Hello Vie del Lago, I would like to order:', msgTot: 'Total', msgRitiro: 'Collection at your farm', msgConsegna: 'Delivery to', msgNome: 'Name', msgNote: 'Notes',
     oggetto: 'Order from the website',
+    fonte: { ig: 'I found you on Instagram.', fb: 'I found you on Facebook.' },
   } : {
     carrello: 'Il tuo ordine', vuoto: 'Il tuo ordine è vuoto. Aggiungi un miele per cominciare.', vuotoQui: "Ancora niente: aggiungi un miele dall'elenco.", aggiungi: "Aggiungi all'ordine", aggiunto: 'Aggiunto',
     apri: (n, tot) => `Il tuo ordine · ${n} ${n === 1 ? 'pezzo' : 'pezzi'} · ${tot}`, chiudi: 'Chiudi', togli: 'Togli', meno: 'Uno in meno', piu: 'Uno in più',
@@ -40,6 +41,7 @@
     mancaNome: "Scrivi il tuo nome, così sappiamo di chi è l'ordine.", mancaComune: 'Scrivi il comune dove consegnare.',
     msg: 'Ciao Vie del Lago, vorrei ordinare:', msgTot: 'Totale', msgRitiro: 'Ritiro in azienda', msgConsegna: 'Consegna a', msgNome: 'Nome', msgNote: 'Note',
     oggetto: 'Ordine dal sito',
+    fonte: { ig: 'Vi ho trovato su Instagram.', fb: 'Vi ho trovato su Facebook.' },
   };
   const euro = (n) => '€' + (Number.isInteger(n) ? n : n.toFixed(2).replace('.', ','));
   const nome = (id) => CATALOGO[id][EN ? 'en' : 'it'];
@@ -51,6 +53,19 @@
   try { const s = JSON.parse(localStorage.getItem(CHIAVE) || 'null'); if (s && s.righe) stato = Object.assign(stato, s); } catch (e) { /* niente */ }
   for (const id of Object.keys(stato.righe)) if (!CATALOGO[id] || !CATALOGO[id].disponibile || !(stato.righe[id] > 0)) delete stato.righe[id];
   const salva = () => { try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* niente */ } };
+  // --- da dove arriva chi ordina: ?da=ig nel link della bio, oppure un link aperto da Instagram o Facebook.
+  // Si ricorda la prima provenienza e la si scrive in fondo al messaggio, così si sa quali ordini vengono dai social.
+  (() => {
+    let f = '';
+    try {
+      const q = new URLSearchParams(location.search);
+      const da = (q.get('da') || q.get('utm_source') || '').toLowerCase();
+      const ref = document.referrer.toLowerCase();
+      if (da === 'ig' || da === 'instagram' || /instagram\.com/.test(ref)) f = 'ig';
+      else if (da === 'fb' || da === 'facebook' || /facebook\.com|fb\.me/.test(ref)) f = 'fb';
+    } catch (e) { /* niente */ }
+    if (f && !stato.fonte) { stato.fonte = f; try { localStorage.setItem(CHIAVE, JSON.stringify(stato)); } catch (e) { /* niente */ } }
+  })();
   const pezzi = () => Object.values(stato.righe).reduce((a, b) => a + b, 0);
   const totale = () => Object.entries(stato.righe).reduce((a, [id, q]) => a + CATALOGO[id].prezzo * q, 0);
 
@@ -125,6 +140,7 @@
     r.push(stato.modo === 'consegna' ? `${T.msgConsegna}: ${stato.comune.trim()}` : T.msgRitiro);
     if (stato.nome.trim()) r.push(`${T.msgNome}: ${stato.nome.trim()}`);
     if (stato.note.trim()) r.push(`${T.msgNote}: ${stato.note.trim()}`);
+    if (T.fonte[stato.fonte]) r.push('', T.fonte[stato.fonte]);
     return r.join('\n');
   }
 
@@ -182,7 +198,7 @@
     if (!stato.nome.trim()) { err.textContent = T.mancaNome; modulo.nome.focus(); return; }
     // il numero viene composto qui, come in script.js: nell'HTML non c'è
     const wa = ['39', '329', '349', '6354'].join('');
-    if (window.gtag) gtag('event', 'begin_checkout', { currency: 'EUR', value: totale() });
+    if (window.gtag) gtag('event', 'begin_checkout', { currency: 'EUR', value: totale(), fonte: stato.fonte || 'altro' });
     window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(messaggio()), '_blank', 'noopener');
   });
 
