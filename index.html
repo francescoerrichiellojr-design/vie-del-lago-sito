@@ -185,7 +185,7 @@
           <div class="foto-alta svela"><img src="img/hero-favo.webp" alt="Ape su un favo di miele" width="1000" height="667" loading="lazy" style="object-position:36% 50%"></div>
         </figure>
       </div>
-      <!-- DALL'APIARIO: si aggiorna una volta al mese con i dati del sensore 3Bee dell'arnia Priscilla -->
+      <!-- DALL'APIARIO: js/dall-apiario.js riscrive questa riga con i dati della bilancia 3Bee dell'arnia Priscilla; il testo qui sotto resta se i dati non arrivano -->
       <aside class="dall-apiario" data-rivela>
         <p class="etichetta">Dall'apiario · dicembre 2026</p>
         <p class="dall-apiario__testo">A novembre l'arnia Priscilla ha perso un chilo e mezzo, da 36,2 a 34,7 kg: una cinquantina di grammi al giorno di scorte bruciate per scaldare il glomere. Il sensore nel nido è rimasto sui 20 °C per quasi tutto il mese, ora segna 14,6, con 6,6 °C fuori. Andranno avanti con quello che resta fino alla fine dell'inverno.</p>
@@ -378,6 +378,7 @@
 <script src="script.js"></script>
 <script src="/racconto.js?v=20261124a"></script>
 <script src="/js/carrello.js?v=20261130a" defer></script>
+<script src="/js/dall-apiario.js?v=20261202a" defer></script>
 <script>
 /* Il vasetto toccato nella fila in alto si trasforma nel vasetto della scheda */
 document.querySelectorAll('.vasetti__vaso').forEach(function (a) {
