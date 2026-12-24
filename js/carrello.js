@@ -11,8 +11,8 @@
     sulla: { it: 'Miele di Sulla', en: 'Sulla honey', formato: '500 g', prezzo: 20, disponibile: true },
     millefiori: { it: 'Miele Millefiori', en: 'Wildflower honey', formato: '500 g', prezzo: 16, disponibile: false },
     acacia: { it: 'Miele di Acacia', en: 'Acacia honey', formato: '500 g', prezzo: 22, disponibile: false },
-    dono: { it: 'Il dono di Natale', en: 'The Christmas gift', formato: { it: '1 vasetto di Sulla in busta regalo', en: '1 jar of Sulla in a gift bag' }, prezzo: 22, disponibile: true, natale: true },
-    'dono-doppio': { it: 'Il dono doppio di Natale', en: 'The double Christmas gift', formato: { it: '2 vasetti di Sulla in busta regalo', en: '2 jars of Sulla in a gift bag' }, prezzo: 42, disponibile: true, natale: true },
+    dono: { it: 'Il dono di Natale', en: 'The Christmas gift', formato: { it: '1 vasetto di Sulla in busta regalo', en: '1 jar of Sulla in a gift bag' }, prezzo: 22, disponibile: false, natale: true },
+    'dono-doppio': { it: 'Il dono doppio di Natale', en: 'The double Christmas gift', formato: { it: '2 vasetti di Sulla in busta regalo', en: '2 jars of Sulla in a gift bag' }, prezzo: 42, disponibile: false, natale: true },
   };
   const T = EN ? {
     carrello: 'Your order', vuoto: 'Your order is empty. Add a honey to get started.', vuotoQui: 'Nothing here yet: add a honey from the list.', aggiungi: 'Add to order', aggiunto: 'Added',
